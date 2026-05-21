@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHire AI | وكالة التوظيف الذكي</title>
+    <!-- CSS link -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo" onclick="switchView('landing'); return false;">
+                <i class="fas fa-brain"></i>
+                <span>SmartHire AI</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-links" id="nav-links-list">
+                    <!-- Nav items dynamically updated in app.js -->
+                </ul>
+            </nav>
+            
+            <div class="header-controls">
+                <!-- User Role Quick Switcher -->
+                <div class="role-selector-wrapper">
+                    <button class="role-btn active" onclick="setRole('seeker')" data-i18n="role-seeker">باحث عن عمل</button>
+                    <button class="role-btn" onclick="setRole('company')" data-i18n="role-company">صاحب عمل</button>
+                    <button class="role-btn" onclick="setRole('admin')" data-i18n="role-admin">مسؤول</button>
+                </div>
+                
+                <!-- Language Toggle Button -->
+                <button class="lang-btn" id="lang-toggle-btn" onclick="toggleLanguage()">
+                    <i class="fas fa-globe"></i> English
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content views -->
+    <main class="container">
+
+        <!-- 1. LANDING PAGE VIEW -->
+        <section id="view-landing" class="page-view active">
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="badge badge-primary" style="margin-bottom: 20px;" data-i18n="hero-badge">الجيل القادم من التوظيف المدعوم بالذكاء الاصطناعي ✨</span>
+                    <h1 id="landing-hero-h1">
+                        <span data-i18n="hero-title-1">وكالة التوظيف الذكية الأولى</span> 
+                        <span class="text-primary" data-i18n="hero-title-span">بالذكاء الاصطناعي</span>
+                    </h1>
+                    <p data-i18n="hero-desc">نربط الشركات الرائدة بأفضل الكفاءات والباحثين عن عمل بشكل فوري وذكي باستخدام خوارزميات المطابقة المتقدمة وتحليل السير الذاتية بالذكاء الاصطناعي.</p>
+                    
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="switchView('seeker-auth'); return false;" data-i18n="btn-find-job">ابحث عن وظيفة</button>
+                        <button class="btn btn-accent" onclick="switchView('company-auth'); return false;" data-i18n="btn-hire-talent">وظّف كفاءات</button>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3 data-i18n="stat-users">+15,000 باحث</h3>
+                            <p data-i18n="stat-users-desc">مسجلين بنشاط</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 data-i18n="stat-jobs">+3,200 وظيفة</h3>
+                            <p data-i18n="stat-jobs-desc">متاحة حالياً</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 data-i18n="stat-companies">+850 شركة</h3>
+                            <p data-i18n="stat-companies-desc">توظف عبر المنصة</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-image-container">
+                    <div class="hero-image-bg"></div>
+                    <img class="hero-image" src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=500&q=80" alt="Recruitment AI dashboard illustration">
+                    
+                    <!-- Floating visual cards for high fidelity -->
+                    <div class="ai-floating-tag tag-1">
+                        <i class="fas fa-microchip"></i>
+                        <div>
+                            <span data-i18n="floating-tag-1-title">تحليل ذكي فوري</span>
+                            <p data-i18n="floating-tag-1-desc">استخراج المهارات بنسبة 99%</p>
+                        </div>
+                    </div>
+                    <div class="ai-floating-tag tag-2">
+                        <i class="fas fa-bullseye"></i>
+                        <div>
+                            <span data-i18n="floating-tag-2-title">مطابقة ذكية للوظائف</span>
+                            <p data-i18n="floating-tag-2-desc">توفير 80% من وقت البحث</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trusted Partner Section -->
+            <div class="trusted-section">
+                <h4 data-i18n="trusted-title">شركات ومؤسسات تثق بنظام SmartHire AI</h4>
+                <div class="trusted-logos">
+                    <span><i class="fas fa-building"></i> المدار الجديد</span>
+                    <span><i class="fas fa-landmark"></i> مصرف ليبيا المركزي</span>
+                    <span><i class="fas fa-gas-pump"></i> المؤسسة الوطنية للنفط</span>
+                    <span><i class="fas fa-network-wired"></i> ليبيا للاتصالات والتقنية</span>
+                </div>
+            </div>
+
+            <!-- AI Features Section -->
+            <section style="margin: 80px 0;">
+                <div class="section-title">
+                    <h2 data-i18n="features-title">ميزات الذكاء الاصطناعي المتقدمة</h2>
+                    <p data-i18n="features-desc">تضم منصتنا حزمة متطورة من الأدوات الذكية لتسهيل وتسريع عمليات التوظيف والبحث لكلا الطرفين.</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper"><i class="fas fa-file-invoice"></i></div>
+                        <h3 data-i18n="feature-1-title">فرز السيرة الذاتية بالذكاء الاصطناعي</h3>
+                        <p data-i18n="feature-1-desc">قم برفع سيرتك الذاتية بأي صيغة وسيقوم نظامنا باستخراج المهارات والتعليم والخبرة وتقديم تقييم شامل فوري.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper"><i class="fas fa-chart-line"></i></div>
+                        <h3 data-i18n="feature-2-title">نسبة مطابقة ذكية مخصصة</h3>
+                        <p data-i18n="feature-2-desc">يقوم النظام بمقارنة ملفك الشخصي بالمتمتطلبات الدقيقة لكل وظيفة وإظهار نسبة الملاءمة لشرح نقاط القوة والضعف.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper"><i class="fas fa-pen-fancy"></i></div>
+                        <h3 data-i18n="feature-3-title">توليد الوصف الوظيفي الذكي</h3>
+                        <p data-i18n="feature-3-desc">يمكن للشركات كتابة المسمى الوظيفي فقط، ليتكفل الذكاء الاصطناعي بصياغة المهام والمهارات والخبرات بضغطة زر.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper"><i class="fas fa-shield-halved"></i></div>
+                        <h3 data-i18n="feature-4-title">كاشف الاحتيال والتكرار</h3>
+                        <p data-i18n="feature-4-desc">تقوم خوارزميات الأمان والنزاهة بتحليل الوظائف لتصفية الإعلانات المزيفة أو المشبوهة أو المكررة لحماية الباحثين.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section class="how-it-works">
+                <div class="section-title">
+                    <h2 data-i18n="how-title">كيف تعمل منصتنا؟</h2>
+                    <p data-i18n="how-desc">خطوات بسيطة ومؤتمتة بالكامل تأخذك من مرحلة البحث والترشيح حتى المقابلة والتعاقد.</p>
+                </div>
+                
+                <div class="steps-container">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3 data-i18n="step-1-title">إنشاء الملف وحساب الذكاء الاصطناعي</h3>
+                        <p data-i18n="step-1-desc">سجل كباحث عن عمل أو كصاحب عمل واملأ البيانات الأولية في ثوانٍ.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3 data-i18n="step-2-title">تحليل السيرة الذاتية أو نشر وظيفة</h3>
+                        <p data-i18n="step-2-desc">ارفع سيرتك الذاتية لتحليلها، أو انشر وظيفة مستعيناً بمولد الوصف الذكي.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3 data-i18n="step-3-title">المطابقة التلقائية والترشيح</h3>
+                        <p data-i18n="step-3-desc">يقوم محرك الذكاء الاصطناعي بمطابقة الملفات ورسم جدول تفصيلي بنسبة الملاءمة.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3 data-i18n="step-4-title">المقابلة والتوظيف المباشر</h3>
+                        <p data-i18n="step-4-desc">جدولة المقابلات والتواصل من خلال المساعد الذكي وحسم المقابلة بنجاح.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Jobs Section -->
+            <section class="featured-jobs-section">
+                <div class="section-title">
+                    <h2 data-i18n="featured-jobs-title">الوظائف المميزة المقترحة</h2>
+                    <p data-i18n="featured-jobs-desc">أحدث الفرص الوظيفية المنشورة من قبل الشركات المعتمدة مع نسبة مطابقة تقديرية عالية.</p>
+                </div>
+                
+                <div class="jobs-grid" id="landing-jobs-grid">
+                    <!-- Dynamic Job cards injected here -->
+                </div>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn btn-secondary" onclick="switchView('search')" data-i18n="btn-view-all">تصفح كل الوظائف</button>
+                </div>
+            </section>
+        </section>
+
+
+        <!-- 2. JOB SEEKER AUTH VIEW -->
+        <section id="view-seeker-auth" class="page-view">
+            <div class="auth-wrapper card text-center">
+                <i class="fas fa-user-tie" style="font-size: 40px; color: var(--primary); margin-bottom: 15px;"></i>
+                <h2 data-i18n="auth-seeker-title" style="margin-bottom: 8px;">حساب باحث عن عمل جديد</h2>
+                <p data-i18n="auth-seeker-desc" style="color: var(--text-slate); font-size: 14px; margin-bottom: 24px;">أنشئ حسابك الآن وابدأ في مطابقة مهاراتك مع آلاف الوظائف الشاغرة.</p>
+                
+                <form id="seeker-auth-form" onsubmit="submitSeekerAuth(event)">
+                    <div class="auth-form-group">
+                        <label for="seeker-name" data-i18n="label-name">الاسم الكامل</label>
+                        <input type="text" id="seeker-name" required placeholder="مثال: عمر خالد الزوي">
+                    </div>
+                    <div class="auth-form-group">
+                        <label for="seeker-email" data-i18n="label-email">البريد الإلكتروني</label>
+                        <input type="email" id="seeker-email" required placeholder="name@example.com">
+                    </div>
+                    <div class="auth-form-group">
+                        <label for="seeker-pass" data-i18n="label-password">كلمة المرور</label>
+                        <input type="password" id="seeker-pass" required placeholder="••••••••">
+                    </div>
+                    <div class="auth-form-group">
+                        <label for="seeker-phone" data-i18n="label-phone">رقم الهاتف</label>
+                        <input type="text" id="seeker-phone" required placeholder="+218 9X XXXXXXX">
+                    </div>
+                    <div class="auth-form-group">
+                        <label for="seeker-interest" data-i18n="label-interest">مجال الاهتمام الأساسي</label>
+                        <select id="seeker-interest">
+                            <option value="IT" data-i18n="interest-it">تكنولوجيا المعلومات والبرمجيات</option>
+                            <option value="Marketing" data-i18n="interest-marketing">التسويق والمبيعات</option>
+                            <option value="Management" data-i18n="interest-management">الإدارة والمشاريع</option>
+                        </select>
+                    </div>
+                    <div class="auth-form-group">
+                        <label data-i18n="label-cv-upload">السيرة الذاتية (PDF, Word)</label>
+                        <div class="file-upload-zone" onclick="document.getElementById('seeker-cv-input').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4 data-i18n="cv-upload-label">انقر أو اسحب ملف السيرة الذاتية هنا</h4>
+                            <p>أقصى حجم: 10 ميغابايت</p>
+                            <input type="file" id="seeker-cv-input" style="display: none;" accept=".pdf,.doc,.docx" onchange="simulateCVUpload(event)">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 15px;" data-i18n="btn-register-seeker">إنشاء حساب باحث عن عمل</button>
+                </form>
+                
+                <p style="margin-top: 20px; font-size: 13px;">
+                    <a href="#" onclick="switchView('company-auth'); return false;" data-i18n="auth-switch-company">هل أنت صاحب عمل؟ سجل كشركة من هنا</a>
+                </p>
+            </div>
+        </section>
+
+
+        <!-- 3. COMPANY AUTH VIEW -->
+        <section id="view-company-auth" class="page-view">
+            <div class="auth-wrapper card text-center">
+                <i class="fas fa-building" style="font-size: 40px; color: var(--primary); margin-bottom: 15px;"></i>
+                <h2 data-i18n="auth-company-title" style="margin-bottom: 8px;">حساب صاحب عمل جديد</h2>
+                <p data-i18n="auth-company-desc" style="color: var(--text-slate); font-size: 14px; margin-bottom: 24px;">سجل شركتك وابدأ في الوصول إلى أفضل الكفاءات المرشحة بالذكاء الاصطناعي.</p>
+                
+                <form id="company-auth-form" onsubmit="submitCompanyAuth(event)">
+                    <div class="auth-form-group">
+                        <label for="company-name" data-i18n="label-company-name">اسم الشركة / المؤسسة</label>
+                        <input type="text" id="company-name" required placeholder="مثال: تقنية الغد للبرمجيات">
+                    </div>
+                    <div class="auth-form-group">
+                        <label for="company-email" data-i18n="label-email">البريد الإلكتروني المهني</label>
+                        <input type="email" id="company-email" required placeholder="hr@company.com">
+                    </div>
+                    <div class="auth-form-group">
+                        <label for="company-pass" data-i18n="label-password">كلمة المرور</label>
+                        <input type="password" id="company-pass" required placeholder="••••••••">
+                    </div>
+                    <div class="auth-form-group">
+                        <label for="company-field" data-i18n="label-business-field">مجال العمل التجاري</label>
+                        <input type="text" id="company-field" required placeholder="مثال: تطوير البرمجيات والذكاء الاصطناعي">
+                    </div>
+                    <div class="auth-form-group">
+                        <label for="company-loc" data-i18n="label-location">مقر الشركة الرئيسي</label>
+                        <input type="text" id="company-loc" required placeholder="مثال: طرابلس، حي الأندلس">
+                    </div>
+                    <div class="auth-form-group">
+                        <label data-i18n="label-logo-upload">شعار الشركة (صورة)</label>
+                        <div class="file-upload-zone">
+                            <i class="fas fa-image"></i>
+                            <h4 data-i18n="label-logo-upload">رفع شعار المؤسسة</h4>
+                            <p>صيغة JPG أو PNG</p>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 15px;" data-i18n="btn-register-company">إنشاء حساب الشركة</button>
+                </form>
+                
+                <p style="margin-top: 20px; font-size: 13px;">
+                    <a href="#" onclick="switchView('seeker-auth'); return false;" data-i18n="auth-switch-seeker">هل تبحث عن وظيفة؟ سجل كباحث من هنا</a>
+                </p>
+            </div>
+        </section>
+
+
+        <!-- 4. JOB SEEKER DASHBOARD VIEW -->
+        <section id="view-seeker-dashboard" class="page-view">
+            <h2 data-i18n="seeker-dash-title" style="margin-bottom: 25px;">لوحة تحكم الباحث عن عمل</h2>
+            
+            <div class="dashboard-grid">
+                <!-- Sidebar Summary -->
+                <div class="dashboard-sidebar">
+                    <div class="card dashboard-profile-card" id="seeker-profile-box">
+                        <!-- Dynamic avatar info -->
+                    </div>
+                    
+                    <div class="card">
+                        <h4 data-i18n="seeker-cv-status" style="font-size: 14px; margin-bottom: 12px;">حالة السيرة الذاتية</h4>
+                        <div id="cv-status-badge" style="margin-bottom: 15px;">
+                            <span class="badge badge-danger"><i class="fas fa-exclamation-circle"></i> معلقة</span>
+                        </div>
+                        
+                        <div id="dash-cv-score-section" style="display: none; margin-bottom: 15px;">
+                            <p style="font-size: 13px; color: var(--text-slate); margin-bottom: 4px;" data-i18n="cv-score-label">تقييم ملفك:</p>
+                            <div style="display:flex; align-items:center; gap: 10px;">
+                                <div style="font-size: 24px; font-weight: 800; color: var(--primary);" id="dash-cv-score-value">78</div>
+                                <div style="font-size:12px; color: var(--text-light);">/ 100</div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-secondary btn-block" style="width: 100%; font-size: 12px;" onclick="switchView('cv-analysis')" data-i18n="seeker-cv-upload-btn">رفع سيرة جديدة للتحليل</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h4 data-i18n="seeker-skills-suggest" style="font-size: 14px; margin-bottom: 10px;">مهارات مقترحة لتحسين ملفك</h4>
+                        <p style="font-size: 11px; color: var(--text-slate); margin-bottom: 12px;" data-i18n="seeker-skill-desc">الذكاء الاصطناعي ينصح بتعلم هذه المهارات لزيادة مطابقتك بنسبة 25%:</p>
+                        <ul id="dash-skills-suggestions-list" class="skills-container" style="padding:0; list-style:none;">
+                            <!-- Injected skills suggestion tags -->
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Main Dashboard content -->
+                <div class="dashboard-main-content">
+                    <div class="stats-summary-row">
+                        <div class="stat-summary-card">
+                            <div class="stat-info">
+                                <h4 data-i18n="seeker-applied-jobs">تقدمت إلى</h4>
+                                <p id="dash-count-applied">0</p>
+                            </div>
+                            <div class="stat-icon"><i class="fas fa-paper-plane"></i></div>
+                        </div>
+                        <div class="stat-summary-card">
+                            <div class="stat-info">
+                                <h4 data-i18n="seeker-saved-jobs">الوظائف المحفوظة</h4>
+                                <p id="dash-count-saved">2</p>
+                            </div>
+                            <div class="stat-icon"><i class="fas fa-bookmark"></i></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Interview Invites -->
+                    <div class="card">
+                        <h3 data-i18n="seeker-invitations" style="font-size: 18px; margin-bottom: 15px;">دعوات المقابلات الشخصية</h3>
+                        <div id="dash-invitations-list">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- AI Job Recommendations -->
+                    <div class="card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                            <h3 data-i18n="seeker-ai-recs" style="font-size: 18px;">ترشيحات الوظائف بالذكاء الاصطناعي</h3>
+                            <button class="btn btn-secondary" style="font-size: 11px; padding: 4px 10px;" onclick="switchView('search')" data-i18n="nav-search">كل الوظائف</button>
+                        </div>
+                        <div class="jobs-grid" id="seeker-dash-recs-grid">
+                            <!-- Recs dynamic insertion -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 5. COMPANY DASHBOARD VIEW -->
+        <section id="view-company-dashboard" class="page-view">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 25px; flex-wrap:wrap; gap:15px;">
+                <h2 data-i18n="company-dash-title">لوحة تحكم الشركات وأصحاب العمل</h2>
+                <button class="btn btn-primary" onclick="switchView('post-job')" data-i18n="btn-post-new-job">نشر إعلان وظيفة جديدة</button>
+            </div>
+            
+            <div class="stats-summary-row" style="margin-bottom: 30px;">
+                <div class="stat-summary-card">
+                    <div class="stat-info">
+                        <h4 data-i18n="company-stat-posted">إجمالي الوظائف المنشورة</h4>
+                        <p id="company-stat-posts-val">3</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                </div>
+                <div class="stat-summary-card">
+                    <div class="stat-info">
+                        <h4 data-i18n="company-stat-applicants">عدد المتقدمين الكلي</h4>
+                        <p id="company-stat-applicants-val">3</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                </div>
+                <div class="stat-summary-card">
+                    <div class="stat-info">
+                        <h4 data-i18n="company-stat-shortlisted">مرشحين في القائمة المختصرة</h4>
+                        <p id="company-stat-shortlist-val">0</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <!-- Sidebar AI talent matcher preview -->
+                <div class="dashboard-sidebar">
+                    <div class="card">
+                        <h3 data-i18n="company-ai-recs" style="font-size: 15px; margin-bottom: 15px;">أعلى المرشحين تطابقاً بالذكاء الاصطناعي</h3>
+                        <div style="display:flex; flex-direction:column; gap:15px;" id="company-recs-carousel">
+                            <!-- Injected qualified candidate cards -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main company listings panel -->
+                <div class="dashboard-main-content">
+                    <div class="card">
+                        <h3 data-i18n="company-active-posts" style="font-size: 18px; margin-bottom: 20px;">إعلانات الوظائف النشطة الحالية</h3>
+                        <div id="company-jobs-list-container">
+                            <!-- Injected list of active company posts -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 6. JOB SEARCH VIEW (SMART DISCOVERY) -->
+        <section id="view-search" class="page-view">
+            <h2 data-i18n="search-title" style="margin-bottom: 25px;">البحث الذكي عن الوظائف</h2>
+            
+            <div class="search-header-panel">
+                <div class="search-input-group">
+                    <input type="text" id="search-job-input" placeholder="ابحث بلغة طبيعية، مثلاً: 'أريد وظيفة تقنية للمبتدئين في طرابلس'..." oninput="renderSearchJobs()">
+                    <button class="btn btn-primary" onclick="renderSearchJobs()"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="nlp-example-tags">
+                    <span data-i18n="search-nlp-help">أمثلة للبحث الذكي:</span>
+                    <span class="nlp-tag" onclick="setNLPSearch('مبتدئ في بنغازي')">مبتدئ في بنغازي</span>
+                    <span class="nlp-tag" onclick="setNLPSearch('مهندس برمجيات طرابلس عن بعد')">مهندس برمجيات طرابلس عن بعد</span>
+                    <span class="nlp-tag" onclick="setNLPSearch('تسويق هجين مصراتة')">تسويق هجين مصراتة</span>
+                </div>
+            </div>
+            
+            <div class="search-filter-layout">
+                <!-- Filters Side column -->
+                <div class="filter-card">
+                    <h3 data-i18n="filter-title" style="font-size:16px; margin-bottom:20px; border-bottom:1px solid var(--border-color); padding-bottom:10px;">تصفية النتائج</h3>
+                    
+                    <!-- Location Filter -->
+                    <div class="filter-section">
+                        <label for="filter-loc-select" data-i18n="filter-location" style="display:block; font-size:13px; font-weight:700; margin-bottom:8px;">الموقع الجغرافي</label>
+                        <select id="filter-loc-select" onchange="renderSearchJobs()" style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+                            <option value="all" data-i18n="filter-loc-select">كل المدن</option>
+                            <option value="طرابلس">طرابلس</option>
+                            <option value="بنغازي">بنغازي</option>
+                            <option value="مصراتة">مصراتة</option>
+                            <option value="عن بعد">عن بعد (Remote)</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Job Type -->
+                    <div class="filter-section">
+                        <label for="filter-type-select" data-i18n="filter-job-type" style="display:block; font-size:13px; font-weight:700; margin-bottom:8px;">نوع العمل</label>
+                        <select id="filter-type-select" onchange="renderSearchJobs()" style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+                            <option value="all">كل الأنواع</option>
+                            <option value="دوام كامل">دوام كامل</option>
+                            <option value="دوام جزئي">دوام جزئي</option>
+                            <option value="عمل حر">عمل حر</option>
+                        </select>
+                    </div>
+
+                    <!-- Sector Field -->
+                    <div class="filter-section">
+                        <label for="filter-sector-select" data-i18n="filter-field" style="display:block; font-size:13px; font-weight:700; margin-bottom:8px;">المجال المهني</label>
+                        <select id="filter-sector-select" onchange="renderSearchJobs()" style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+                            <option value="all">كل المجالات</option>
+                            <option value="IT" data-i18n="interest-it">تكنولوجيا المعلومات</option>
+                            <option value="Marketing" data-i18n="interest-marketing">التسويق</option>
+                        </select>
+                    </div>
+                    
+                    <!-- AI Match Score threshold -->
+                    <div class="filter-section" style="border-bottom:none;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <label style="font-size:13px; font-weight:700;">نسبة مطابقة ذكية أدنى</label>
+                            <span id="match-range-label" style="font-weight:700; color:var(--primary); font-size:13px;">0%</span>
+                        </div>
+                        <input type="range" id="filter-match-range" min="0" max="95" value="0" step="5" style="width:100%;" oninput="renderSearchJobs()">
+                    </div>
+                </div>
+                
+                <!-- Listings Grid -->
+                <div class="jobs-grid" id="search-jobs-list" style="display:grid; grid-template-columns:1fr; gap:20px;">
+                    <!-- Filtered job listings injected here -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 7. JOB DETAILS VIEW -->
+        <section id="view-job-details" class="page-view">
+            <button class="btn btn-secondary" onclick="switchView('search')" style="margin-bottom: 25px;">
+                <i class="fas fa-arrow-right"></i> <span data-i18n="nav-search">الرجوع إلى صفحة البحث</span>
+            </button>
+            
+            <div class="job-detail-grid">
+                <!-- Details main content card -->
+                <div class="card">
+                    <div class="job-card-header" style="margin-bottom: 20px;">
+                        <div>
+                            <h2 id="detail-title" style="font-size:24px; color:var(--dark-navy);">مهندس برمجيات أول</h2>
+                            <p id="detail-company" style="font-size:16px; color:var(--primary); font-weight:700; margin-top:4px;">تقنية الغد</p>
+                        </div>
+                        <div class="job-company-logo" style="width:60px; height:60px; font-size:28px;">G</div>
+                    </div>
+                    
+                    <div class="job-card-details" style="margin-bottom: 25px; border-bottom:1px solid var(--border-color); padding-bottom:20px;">
+                        <span class="job-detail-pill" id="detail-location"><i class="fas fa-map-marker-alt"></i> طرابلس</span>
+                        <span class="job-detail-pill" id="detail-type"><i class="fas fa-briefcase"></i> دوام كامل</span>
+                        <span class="job-detail-pill" id="detail-salary"><i class="fas fa-money-bill-wave"></i> 4000 LYD</span>
+                        <span class="job-detail-pill" id="detail-exp"><i class="fas fa-history"></i> +5 سنوات</span>
+                    </div>
+                    
+                    <div style="margin-bottom:30px;">
+                        <h3 data-i18n="job-desc-label" style="font-size:17px; margin-bottom:12px;">الوصف الوظيفي للمهنة</h3>
+                        <p id="detail-desc" style="color:var(--text-slate); font-size:15px;"></p>
+                    </div>
+
+                    <div style="margin-bottom:30px;">
+                        <h3 data-i18n="job-resp-label" style="font-size:17px; margin-bottom:12px;">المهام والمسؤوليات الأساسية</h3>
+                        <ul id="detail-responsibilities" style="padding-inline-start: 20px; color:var(--text-slate); font-size:15px; display:flex; flex-direction:column; gap:8px;">
+                            <!-- Injected list elements -->
+                        </ul>
+                    </div>
+
+                    <div style="margin-bottom:30px;">
+                        <h3 data-i18n="job-skills-label" style="font-size:17px; margin-bottom:12px;">المهارات التقنية المطلوبة</h3>
+                        <div class="skills-container" id="detail-skills">
+                            <!-- Injected skills tags -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Side Panel (AI matching report) -->
+                <div>
+                    <!-- Match rating card -->
+                    <div class="ai-match-card-large">
+                        <div class="ai-match-header">
+                            <h3 style="font-size:15px; font-weight:700; color:var(--success);"><i class="fas fa-brain"></i> <span data-i18n="job-ai-match-breakdown">مطابقة الذكاء الاصطناعي</span></h3>
+                            <span id="detail-match-percent" style="font-size:22px; font-weight:800; color:var(--success);">92%</span>
+                        </div>
+                        <div class="progress-bar-container" style="margin-bottom: 15px;">
+                            <div class="progress-bar-fill" id="detail-match-fill"></div>
+                        </div>
+                        
+                        <div id="detail-match-breakdown" style="border-top:1px dashed rgba(16,185,129,0.3); padding-top:15px; margin-top:15px;">
+                            <!-- Detailed matched vs missing skills list -->
+                        </div>
+                    </div>
+                    
+                    <!-- AI Summary -->
+                    <div class="card" style="margin-bottom: 25px; border-color: rgba(37,99,235,0.2);">
+                        <h3 style="font-size: 15px; margin-bottom:12px; color:var(--primary);"><i class="fas fa-wand-magic-sparkles"></i> <span data-i18n="job-ai-summary">ملخص التقييم السريع</span></h3>
+                        <p id="detail-ai-summary" style="font-size:13px; color:var(--text-slate); line-height:1.5;"></p>
+                    </div>
+                    
+                    <!-- Action Submit -->
+                    <button class="btn btn-primary btn-block" style="width: 100%; padding:14px; font-size:15px;" id="detail-apply-btn" onclick="applyToSelectedJob()">
+                        <i class="fas fa-paper-plane"></i> <span data-i18n="btn-apply-now">تقديم طلب توظيف الآن</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 8. CV ANALYSIS DIAGNOSTICS VIEW -->
+        <section id="view-cv-analysis" class="page-view">
+            <h2 data-i18n="cv-analysis-main-title" style="margin-bottom: 25px;">تحليل ومراجعة السيرة الذاتية بالذكاء الاصطناعي</h2>
+            
+            <!-- CV Drag Drop area -->
+            <div class="card text-center" style="margin-bottom: 30px;">
+                <div class="file-upload-zone" style="padding: 40px 20px;" onclick="document.getElementById('cv-diagnostic-input').click()">
+                    <i class="fas fa-file-contract"></i>
+                    <h4 data-i18n="cv-upload-label">قم بجر وإلقاء ملف السيرة الذاتية هنا لتحليله فورياً</h4>
+                    <p style="margin-top: 5px;">يدعم صيغ PDF, DOCX, DOC (الحد الأقصى 10 ميغابايت)</p>
+                    <input type="file" id="cv-diagnostic-input" style="display:none;" accept=".pdf,.doc,.docx" onchange="simulateCVUpload(event)">
+                </div>
+            </div>
+            
+            <!-- Loading Scanner indicator -->
+            <div id="cv-analyzing-container" style="display:none; text-align:center; padding: 40px 0;">
+                <div class="scanner-container" style="width: 100%; max-width: 500px; margin: 0 auto; height: 120px; display:flex; align-items:center; justify-content:center;">
+                    <div class="scanner-line"></div>
+                    <p style="font-weight: 700; color: var(--primary);" data-i18n="cv-analyzing-text"><i class="fas fa-sync fa-spin"></i> جاري فحص السيرة الذاتية واستخراج البيانات بالذكاء الاصطناعي...</p>
+                </div>
+            </div>
+            
+            <!-- CV Diagnostic Results panel -->
+            <div id="cv-results-container" style="display:none;">
+                <div class="cv-analysis-results">
+                    <!-- Column Left (Metrics & Skills) -->
+                    <div style="display:flex; flex-direction:column; gap:25px;">
+                        <!-- CV Score card -->
+                        <div class="cv-score-card">
+                            <div class="score-circle" id="cv-health-score">78</div>
+                            <h3 data-i18n="cv-score-label">تقييم السيرة الذاتية العام</h3>
+                            <p style="font-size: 12px; color: var(--text-slate); margin-top:5px;">بناءً على التنسيق، صياغة الكلمات، ومدى تغطية المهارات الأساسية.</p>
+                        </div>
+                        
+                        <!-- Extracted skills -->
+                        <div class="card">
+                            <h3 data-i18n="cv-extracted-skills" style="font-size: 15px; margin-bottom:12px;">المهارات التي تم استخراجها</h3>
+                            <div class="skills-container" id="cv-parsed-skills">
+                                <!-- tags -->
+                            </div>
+                        </div>
+
+                        <!-- Missing skills -->
+                        <div class="card">
+                            <h3 data-i18n="cv-missing-skills" style="font-size: 15px; margin-bottom:12px; color:var(--danger);"><i class="fas fa-circle-exclamation"></i> مهارات مفقودة مقارنة باهتماماتك</h3>
+                            <div class="skills-container" id="cv-parsed-missing">
+                                <!-- tags -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Column Right (Experience details) -->
+                    <div style="display:flex; flex-direction:column; gap:25px;">
+                        <!-- Profile Extracted Header -->
+                        <div class="card" style="background-color: var(--primary-glow); border-color: rgba(37,99,235,0.2);">
+                            <h4 style="font-size: 13px; color: var(--primary); text-transform: uppercase;" data-i18n="seeker-profile-summary">ملف المرشح المستخلص</h4>
+                            <h3 id="cv-analyzed-name" style="font-size: 18px; font-weight:800; margin-top: 5px;">عمر الزوي</h3>
+                            <p id="cv-analyzed-title" style="font-size: 14px; color: var(--text-slate);"></p>
+                        </div>
+                        
+                        <!-- Extracted items -->
+                        <div class="card">
+                            <h3 data-i18n="cv-education" style="font-size: 15px; margin-bottom:10px;">التعليم والشهادات</h3>
+                            <p id="cv-parsed-edu" style="font-size: 14px; color: var(--text-slate);"></p>
+                            
+                            <h3 data-i18n="cv-experience" style="font-size: 15px; margin-top: 20px; margin-bottom:10px;">الخبرة المهنية المستخلصة</h3>
+                            <p id="cv-parsed-exp" style="font-size: 14px; color: var(--text-slate);"></p>
+                        </div>
+                        
+                        <!-- Strengths list -->
+                        <div class="card">
+                            <h3 data-i18n="cv-strong-points" style="font-size: 15px; margin-bottom:12px; color:var(--success);"><i class="fas fa-check-circle"></i> نقاط القوة في سيرتك الذاتية</h3>
+                            <ul id="cv-parsed-strengths" style="padding-inline-start: 20px; font-size:14px; color:var(--text-slate); display:flex; flex-direction:column; gap:8px;">
+                                <!-- list items -->
+                            </ul>
+                        </div>
+
+                        <!-- Suggestions -->
+                        <div class="card">
+                            <h3 data-i18n="cv-suggestions" style="font-size: 15px; margin-bottom:12px; color:var(--warning);"><i class="fas fa-lightbulb"></i> توجيهات الذكاء الاصطناعي للتحسين</h3>
+                            <ul id="cv-parsed-suggestions" style="padding-inline-start: 20px; font-size:14px; color:var(--text-slate); display:flex; flex-direction:column; gap:8px;">
+                                <!-- list items -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align:center; margin-top: 40px;">
+                    <button class="btn btn-primary" onclick="switchView('seeker-dashboard')" data-i18n="cv-matching-jobs-btn">عرض الوظائف المطابقة لسيرتك الذاتية</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 9. POST A JOB VIEW -->
+        <section id="view-post-job" class="page-view">
+            <h2 data-i18n="post-job-title" style="margin-bottom: 8px;">نشر فرصة عمل جديدة</h2>
+            <p data-i18n="post-job-intro" style="color: var(--text-slate); margin-bottom: 25px;">املأ تفاصيل الوظيفة أو استعن بالذكاء الاصطناعي لتوليد الوصف الوظيفي بشكل كامل.</p>
+            
+            <div class="post-job-grid">
+                <!-- Post form column -->
+                <div class="card">
+                    <!-- AI assist bar -->
+                    <div class="generate-desc-panel">
+                        <div style="display:flex; align-items:center; gap: 10px;">
+                            <i class="fas fa-wand-magic-sparkles ai-icon-pulse" style="font-size:20px;"></i>
+                            <span style="font-size: 13px; font-weight:700;" data-i18n="post-job-intro">صياغة سريعة بالذكاء الاصطناعي</span>
+                        </div>
+                        <button type="button" class="btn btn-secondary" style="font-size:11px; padding: 4px 10px;" id="post-ai-gen-btn" onclick="triggerAIJobDescription()" data-i18n="post-job-ai-gen">توليد وصف تلقائي</button>
+                    </div>
+                    
+                    <form id="post-job-form" onsubmit="event.preventDefault(); submitNewJob();">
+                        <div class="auth-form-group">
+                            <label for="post-title" data-i18n="post-job-title-label">المسمى الوظيفي</label>
+                            <input type="text" id="post-title" required placeholder="مثال: مهندس برمجيات React">
+                        </div>
+                        <div class="auth-form-group">
+                            <label for="post-desc" data-i18n="post-job-desc-label">شرح تفصيلي للوظيفة</label>
+                            <textarea id="post-desc" required rows="6" placeholder="اكتب المسؤوليات والمهام هنا..."></textarea>
+                        </div>
+                        <div class="auth-form-group">
+                            <label for="post-skills" data-i18n="post-job-skills-label">المهارات المطلوبة (مفصولة بفاصلة)</label>
+                            <input type="text" id="post-skills" placeholder="React, CSS, JavaScript, Git">
+                        </div>
+                        <div class="auth-form-group">
+                            <label for="post-exp" data-i18n="post-job-exp-label">مستوى الخبرة المطلوبة</label>
+                            <select id="post-exp">
+                                <option value="بدون خبرة">بدون خبرة (No Experience)</option>
+                                <option value="1 - 3 سنوات">1 - 3 سنوات</option>
+                                <option value="+3 سنوات">+3 سنوات</option>
+                                <option value="+5 سنوات">+5 سنوات</option>
+                            </select>
+                        </div>
+                        <div class="auth-form-group">
+                            <label for="post-loc" data-i18n="post-job-loc-label">الموقع ومقر العمل</label>
+                            <input type="text" id="post-loc" placeholder="مثال: طرابلس، عن بعد">
+                        </div>
+                        <div class="auth-form-group">
+                            <label for="post-salary" data-i18n="post-job-salary-label">الراتب الشهري التقديري</label>
+                            <input type="text" id="post-salary" placeholder="مثال: 3000 - 4500 LYD">
+                        </div>
+                        <div class="auth-form-group">
+                            <label for="post-type" data-i18n="post-job-type-label">نوع العقد والدوام</label>
+                            <select id="post-type">
+                                <option value="دوام كامل">دوام كامل</option>
+                                <option value="دوام جزئي">دوام جزئي</option>
+                                <option value="عمل حر">عمل حر (Freelance)</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block" style="width:100%; padding:12px; margin-top:15px;" data-i18n="btn-publish-job">نشر الوظيفة في المنصة</button>
+                    </form>
+                </div>
+                
+                <!-- Live Preview column -->
+                <div>
+                    <h3 data-i18n="post-job-preview" style="font-size:15px; margin-bottom:12px;">معاينة إعلان الوظيفة المباشر</h3>
+                    <div class="card" style="border-color: var(--primary-light);">
+                        <div class="job-card-header" style="margin-bottom:15px;">
+                            <div>
+                                <h4 id="preview-title" style="font-size:16px; font-weight:700; color:var(--dark-navy);">عنوان الوظيفة المعروضة</h4>
+                                <p id="preview-company" style="font-size:13px; color:var(--text-slate);"></p>
+                            </div>
+                        </div>
+                        <div class="job-card-details" style="margin-bottom:15px;">
+                            <span class="job-detail-pill" id="preview-loc"><i class="fas fa-map-marker-alt"></i> الموقع</span>
+                            <span class="job-detail-pill" id="preview-exp"><i class="fas fa-history"></i> الخبرة</span>
+                        </div>
+                        <p id="preview-desc" style="font-size:13px; color:var(--text-slate); margin-bottom:15px; white-space:pre-wrap;"></p>
+                        <div class="skills-container" id="preview-skills" style="margin-bottom: 15px;">
+                            <!-- skills -->
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:12px;">
+                            <span id="preview-salary" style="font-weight:700; font-size:14px;">الراتب</span>
+                            <span class="badge badge-success"><i class="fas fa-brain"></i> AI Match Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 10. CANDIDATE MATCHING VIEW -->
+        <section id="view-candidate-matching" class="page-view">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 25px; flex-wrap:wrap; gap:15px;">
+                <div>
+                    <h2 data-i18n="candidate-match-title">مطابقة وتصنيف المتقدمين الذكي</h2>
+                    <p style="color:var(--text-slate); font-size:14px; margin-top:4px;">
+                        <span data-i18n="candidate-match-subtitle">فرز تلقائي وتصنيف للمتقدمين لوظيفة: </span>
+                        <strong id="matching-job-title" style="color:var(--primary);">مهندس برمجيات أول</strong>
+                    </p>
+                </div>
+                <button class="btn btn-secondary" onclick="switchView('company-dashboard')" data-i18n="nav-company-dash">لوحة الشركات</button>
+            </div>
+            
+            <div id="candidate-matching-list">
+                <!-- Candidate matched rows dynamically rendered -->
+            </div>
+        </section>
+
+
+        <!-- 12. ADMIN DASHBOARD VIEW -->
+        <section id="view-admin-dashboard" class="page-view">
+            <h2 data-i18n="admin-dash-main-title" style="margin-bottom: 25px;">لوحة إدارة وتحليلات النظام والذكاء الاصطناعي</h2>
+            
+            <!-- Analytics counts -->
+            <div class="stats-summary-row" style="margin-bottom: 30px;">
+                <div class="stat-summary-card">
+                    <div class="stat-info">
+                        <h4 data-i18n="admin-stat-users">إجمالي الباحثين</h4>
+                        <p id="admin-total-users">0</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-user-friends"></i></div>
+                </div>
+                <div class="stat-summary-card">
+                    <div class="stat-info">
+                        <h4 data-i18n="admin-stat-companies">الشركات</h4>
+                        <p id="admin-total-companies">0</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                </div>
+                <div class="stat-summary-card">
+                    <div class="stat-info">
+                        <h4 data-i18n="admin-stat-jobs">الوظائف المنشورة</h4>
+                        <p id="admin-total-jobs">0</p>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-list-check"></i></div>
+                </div>
+                <div class="stat-summary-card">
+                    <div class="stat-info">
+                        <h4 data-i18n="admin-stat-pending">معلقة للموافقة</h4>
+                        <p id="admin-pending-posts">0</p>
+                    </div>
+                    <div class="stat-icon" style="background-color:var(--warning-bg); color:var(--warning);"><i class="fas fa-clock"></i></div>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <!-- AI Alerts Fraud detection -->
+                <div class="dashboard-main-content" style="grid-column: 1/-1;">
+                    <div class="card" style="border-color: rgba(245, 158, 11, 0.3);">
+                        <h3 data-i18n="admin-alerts-title" style="font-size:16px; margin-bottom:20px; color:var(--warning);"><i class="fas fa-shield-halved"></i> تنبيهات الأمان الذكية (كاشف الاحتيال والتكرار)</h3>
+                        <div id="admin-fake-alerts-list">
+                            <!-- Injected alerts panel -->
+                        </div>
+                    </div>
+                    
+                    <!-- Analytics chart simulation (SVG path) -->
+                    <div class="card" style="margin-top: 10px;">
+                        <h3 data-i18n="admin-graph-title" style="font-size:16px; margin-bottom:20px;">معدلات نمو التوظيف الأسبوعي بالمنصة</h3>
+                        
+                        <div style="width:100%; overflow-x:auto;">
+                            <!-- Elegant SVG Chart Mockup -->
+                            <svg viewBox="0 0 800 200" style="width:100%; height:auto; min-width: 600px;">
+                                <!-- Grid Lines -->
+                                <line x1="50" y1="20" x2="750" y2="20" stroke="#f1f5f9" stroke-width="1"></line>
+                                <line x1="50" y1="70" x2="750" y2="70" stroke="#f1f5f9" stroke-width="1"></line>
+                                <line x1="50" y1="120" x2="750" y2="120" stroke="#f1f5f9" stroke-width="1"></line>
+                                <line x1="50" y1="170" x2="750" y2="170" stroke="#cbd5e1" stroke-width="1.5"></line>
+                                
+                                <!-- Curve -->
+                                <path d="M50 170 C 150 160, 200 130, 300 110 C 400 90, 500 50, 600 40 L 750 25" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"></path>
+                                <path d="M50 170 C 150 160, 200 130, 300 110 C 400 90, 500 50, 600 40 L 750 25 L 750 170 L 50 170 Z" fill="rgba(37,99,235,0.06)"></path>
+                                
+                                <!-- Data points -->
+                                <circle cx="300" cy="110" r="6" fill="var(--primary)"></circle>
+                                <circle cx="600" cy="40" r="6" fill="var(--primary)"></circle>
+                                <circle cx="750" cy="25" r="6" fill="var(--primary)"></circle>
+                                
+                                <!-- Labels -->
+                                <text x="50" y="190" fill="#94a3b8" font-size="11" text-anchor="middle">أسبوع 1</text>
+                                <text x="175" y="190" fill="#94a3b8" font-size="11" text-anchor="middle">أسبوع 2</text>
+                                <text x="300" y="190" fill="#94a3b8" font-size="11" text-anchor="middle">أسبوع 3</text>
+                                <text x="425" y="190" fill="#94a3b8" font-size="11" text-anchor="middle">أسبوع 4</text>
+                                <text x="550" y="190" fill="#94a3b8" font-size="11" text-anchor="middle">أسبوع 5</text>
+                                <text x="675" y="190" fill="#94a3b8" font-size="11" text-anchor="middle">أسبوع 6</text>
+                                <text x="750" y="190" fill="#94a3b8" font-size="11" text-anchor="end">اليوم</text>
+                                
+                                <text x="760" y="20" fill="#94a3b8" font-size="11" alignment-baseline="middle">100%</text>
+                                <text x="760" y="70" fill="#94a3b8" font-size="11" alignment-baseline="middle">50%</text>
+                                <text x="760" y="120" fill="#94a3b8" font-size="11" alignment-baseline="middle">25%</text>
+                                <text x="760" y="170" fill="#94a3b8" font-size="11" alignment-baseline="middle">0%</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 11. AI FLOATING CHATBOT WIDGET -->
+    <div class="chatbot-widget-container">
+        <!-- Chat window -->
+        <div class="chatbot-window" id="chatbot-window-panel">
+            <div class="chatbot-header">
+                <h3 data-i18n="bot-title"><i class="fas fa-robot"></i> مساعد SmartHire الذكي</h3>
+                <button class="btn-icon" style="padding: 2px 8px; font-size: 11px; background: none; border: 1px solid rgba(255,255,255,0.2); color: #fff;" onclick="toggleChatbot()"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <!-- Message list -->
+            <div class="chatbot-body" id="chatbot-messages-container">
+                <!-- messages -->
+            </div>
+            
+            <!-- Preset help commands -->
+            <div class="chatbot-presets">
+                <button class="preset-btn" onclick="sendChatPreset('cv')" data-i18n="bot-preset-cv">كيف أحسن سيرتي؟</button>
+                <button class="preset-btn" onclick="sendChatPreset('jobs')" data-i18n="bot-preset-jobs">الوظائف المناسبة لي؟</button>
+                <button class="preset-btn" onclick="sendChatPreset('interview')" data-i18n="bot-preset-interview">الاستعداد للمقابلة؟</button>
+                <button class="preset-btn" onclick="sendChatPreset('jd')" data-i18n="bot-preset-jd">صغ وصفاً وظيفياً</button>
+                <button class="preset-btn" onclick="sendChatPreset('questions')" data-i18n="bot-preset-questions">أسئلة مقابلة</button>
+            </div>
+            
+            <!-- Text message input -->
+            <div class="chatbot-footer">
+                <input type="text" id="chat-input" placeholder="اسألني أي شيء..." onkeypress="handleChatKey(event)">
+                <button class="btn btn-primary" onclick="handleChatSend()" style="padding: 10px 14px;"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        
+        <!-- Toggle button -->
+        <button class="chatbot-circle-btn" onclick="toggleChatbot()">
+            <i class="fas fa-comments"></i>
+        </button>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="logo" onclick="switchView('landing'); return false;" style="font-size: 20px;">
+                    <i class="fas fa-brain"></i>
+                    <span>SmartHire AI</span>
+                </a>
+                <ul class="footer-links">
+                    <li><a href="#" data-i18n="footer-link-about">من نحن</a></li>
+                    <li><a href="#" data-i18n="footer-link-privacy">سياسة الخصوصية</a></li>
+                    <li><a href="#" data-i18n="footer-link-terms">الشروط والأحكام</a></li>
+                </ul>
+            </div>
+            <p data-i18n="footer-copyright">© 2026 جميع الحقوق محفوظة لـ SmartHire AI.</p>
+        </div>
+    </footer>
+
+    <!-- App JS module import -->
+    <script src="app.js"></script>
+</body>
+</html>
